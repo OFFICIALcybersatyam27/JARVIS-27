@@ -1,0 +1,20 @@
+name: Build from ZIP
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: unzip -q JARVIS_CyberSatyam27_v2_source.zip
+      - run: |
+          flutter pub get
+          flutter test
+          flutter build apk --debug
+          flutter build apk --release
+        working-directory: Jarvis-master
+      - uses: actions/upload-artifact@v4
+        with: {name: jarvis-apks, path: Jarvis-master/build/app/outputs/flutter-apk/*.apk}
